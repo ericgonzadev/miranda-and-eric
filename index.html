@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Miranda & Eric's Wedding Ceremony and Reception — Friday - April 2nd, 2027.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#62353c">
   <title>Miranda & Eric — Wedding 2027</title>
 
   <link rel="canonical" href="https://www.mirandaanderic.com/">
 
   <!-- Favicons / Apple Touch -->
-  <link rel="icon" type="image/png" href="/img/favicon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+  <link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=2">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Miranda & Eric">
@@ -21,8 +21,8 @@
   <meta property="og:url" content="https://www.mirandaanderic.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=2">
-  <meta property="og:image:secure_url" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=2">
+  <meta property="og:image" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=3">
+  <meta property="og:image:secure_url" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,12 +32,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Miranda & Eric — Wedding Ceremony and Reception">
   <meta name="twitter:description" content="Join us for our big day! Friday - April 2nd, 2027">
-  <meta name="twitter:image" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=2">
+  <meta name="twitter:image" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=3">
   <meta name="twitter:image:alt" content="Miranda & Eric — Wedding Ceremony and Reception, Friday - April 2nd, 2027">
 
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="preload" as="image" href="img/header.webp" fetchpriority="high">
-  <link rel="preload" as="font" href="fonts/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/imperial-script-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/montserrat-latin.woff2" type="font/woff2" crossorigin>
 
   <!-- Microsoft Clarity -->
@@ -70,6 +70,11 @@
   <!-- Hero Section -->
   <section class="hero" id="hero">
     <div class="hero-overlay"></div>
+    <div class="frame" aria-hidden="true">
+      <i class="frame-rules"></i>
+      <svg class="sprig"><use href="img/sprig.svg#sprig"/></svg>
+      <svg class="sprig sprig-right"><use href="img/sprig.svg#sprig"/></svg>
+    </div>
     <div class="hero-content">
       <p class="hero-subtitle fade-in">Wedding Ceremony and Reception</p>
       <h1 class="hero-title fade-in">Miranda <span class="ampersand">&</span> Eric</h1>
@@ -195,7 +200,36 @@
           <img src="img/baby-image.jpg?v=2" alt="These kids are getting married! Baby photos of Miranda and Eric" width="900" height="1275" loading="lazy">
         </picture>
       </div>
-      <p class="details-text reveal">more details to come...</p>
+
+      <div class="cards">
+        <article class="card reveal" id="ceremony">
+          <div class="frame" aria-hidden="true">
+            <i class="frame-rules"></i>
+            <svg class="sprig"><use href="img/sprig.svg#sprig"/></svg>
+            <svg class="sprig sprig-right"><use href="img/sprig.svg#sprig"/></svg>
+          </div>
+          <h2 class="card-title">Ceremony</h2>
+          <p class="card-date"><time datetime="2027-04-02T14:30">Friday, the second of April<br>two thousand twenty-seven<br>two-thirty in the afternoon</time></p>
+          <h3 class="card-venue">The Chapel of Orange</h3>
+          <p class="card-address"><a href="https://www.google.com/maps/search/?api=1&query=The+Chapel+of+Orange+215+N+Grand+St+Orange+CA+92866" target="_blank" rel="noopener">215 North Grand Street<br>Orange, California 92866</a></p>
+          <p class="card-text">dinner and dancing to follow</p>
+        </article>
+
+        <article class="card card-burgundy reveal" id="reception">
+          <div class="frame" aria-hidden="true">
+            <i class="frame-rules"></i>
+            <svg class="sprig"><use href="img/sprig.svg#sprig"/></svg>
+            <svg class="sprig sprig-right"><use href="img/sprig.svg#sprig"/></svg>
+          </div>
+          <h2 class="card-title">Reception</h2>
+          <p class="card-label">Drinks &amp; Hors d&rsquo;Oeuvres</p>
+          <p class="card-text">will be served in the Vintage Cocktail Room during cocktail hour at <time datetime="2027-04-02T17:30">five thirty in the evening</time></p>
+          <p class="card-label">Dinner &amp; Dancing</p>
+          <p class="card-text">begins immediately following cocktail hour in the Reception Ballroom</p>
+          <h3 class="card-venue">The Vintage Rose</h3>
+          <p class="card-address"><a href="https://www.google.com/maps/search/?api=1&query=The+Vintage+Rose+1160+N+Tustin+St+Orange+CA+92867" target="_blank" rel="noopener">1160 North Tustin Street<br>Orange, California 92867</a></p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -204,26 +238,33 @@
     <div class="container">
       <h2 class="section-title light reveal">Engagement Photos</h2>
       <div class="carousel reveal" id="carousel">
-        <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous photo">&#8249;</button>
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="carouselTrack">
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23419-640.webp 640w, img/engagement-photos/web/ALI23419-960.webp 960w, img/engagement-photos/web/ALI23419.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23419.jpg" alt="Miranda &amp; Eric engagement photo 1"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23453-640.webp 640w, img/engagement-photos/web/ALI23453-960.webp 960w, img/engagement-photos/web/ALI23453.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23453.jpg" alt="Miranda &amp; Eric engagement photo 2"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23483-640.webp 640w, img/engagement-photos/web/ALI23483-960.webp 960w, img/engagement-photos/web/ALI23483.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23483.jpg" alt="Miranda &amp; Eric engagement photo 3"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23754-640.webp 640w, img/engagement-photos/web/ALI23754-960.webp 960w, img/engagement-photos/web/ALI23754.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23754.jpg" alt="Miranda &amp; Eric engagement photo 4"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23808-640.webp 640w, img/engagement-photos/web/ALI23808-960.webp 960w, img/engagement-photos/web/ALI23808.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23808.jpg" alt="Miranda &amp; Eric engagement photo 5"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23909-640.webp 640w, img/engagement-photos/web/ALI23909-960.webp 960w, img/engagement-photos/web/ALI23909.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23909.jpg" alt="Miranda &amp; Eric engagement photo 6"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24012-640.webp 640w, img/engagement-photos/web/ALI24012-960.webp 960w, img/engagement-photos/web/ALI24012.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24012.jpg" alt="Miranda &amp; Eric engagement photo 7"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24038-640.webp 640w, img/engagement-photos/web/ALI24038-960.webp 960w, img/engagement-photos/web/ALI24038.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24038.jpg" alt="Miranda &amp; Eric engagement photo 8"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24073-640.webp 640w, img/engagement-photos/web/ALI24073-960.webp 960w, img/engagement-photos/web/ALI24073.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24073.jpg" alt="Miranda &amp; Eric engagement photo 9"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24123-640.webp 640w, img/engagement-photos/web/ALI24123-960.webp 960w, img/engagement-photos/web/ALI24123.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24123.jpg" alt="Miranda &amp; Eric engagement photo 10"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24231-640.webp 640w, img/engagement-photos/web/ALI24231-960.webp 960w, img/engagement-photos/web/ALI24231.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24231.jpg" alt="Miranda &amp; Eric engagement photo 11"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24325-640.webp 640w, img/engagement-photos/web/ALI24325-960.webp 960w, img/engagement-photos/web/ALI24325.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24325.jpg" alt="Miranda &amp; Eric engagement photo 12"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24344-640.webp 640w, img/engagement-photos/web/ALI24344-960.webp 960w, img/engagement-photos/web/ALI24344.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24344.jpg" alt="Miranda &amp; Eric engagement photo 13"></picture></div>
-            <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALIN0483-640.webp 640w, img/engagement-photos/web/ALIN0483-960.webp 960w, img/engagement-photos/web/ALIN0483.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALIN0483.jpg" alt="Miranda &amp; Eric engagement photo 14"></picture></div>
+        <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <div class="carousel-frame">
+          <div class="frame" aria-hidden="true">
+            <i class="frame-rules"></i>
+            <svg class="sprig"><use href="img/sprig.svg#sprig"/></svg>
+            <svg class="sprig sprig-right"><use href="img/sprig.svg#sprig"/></svg>
+          </div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23419-640.webp 640w, img/engagement-photos/web/ALI23419-960.webp 960w, img/engagement-photos/web/ALI23419.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23419.jpg" alt="Miranda &amp; Eric engagement photo 1"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23453-640.webp 640w, img/engagement-photos/web/ALI23453-960.webp 960w, img/engagement-photos/web/ALI23453.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23453.jpg" alt="Miranda &amp; Eric engagement photo 2"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23483-640.webp 640w, img/engagement-photos/web/ALI23483-960.webp 960w, img/engagement-photos/web/ALI23483.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23483.jpg" alt="Miranda &amp; Eric engagement photo 3"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23754-640.webp 640w, img/engagement-photos/web/ALI23754-960.webp 960w, img/engagement-photos/web/ALI23754.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23754.jpg" alt="Miranda &amp; Eric engagement photo 4"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23808-640.webp 640w, img/engagement-photos/web/ALI23808-960.webp 960w, img/engagement-photos/web/ALI23808.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23808.jpg" alt="Miranda &amp; Eric engagement photo 5"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI23909-640.webp 640w, img/engagement-photos/web/ALI23909-960.webp 960w, img/engagement-photos/web/ALI23909.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI23909.jpg" alt="Miranda &amp; Eric engagement photo 6"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24012-640.webp 640w, img/engagement-photos/web/ALI24012-960.webp 960w, img/engagement-photos/web/ALI24012.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24012.jpg" alt="Miranda &amp; Eric engagement photo 7"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24038-640.webp 640w, img/engagement-photos/web/ALI24038-960.webp 960w, img/engagement-photos/web/ALI24038.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24038.jpg" alt="Miranda &amp; Eric engagement photo 8"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24073-640.webp 640w, img/engagement-photos/web/ALI24073-960.webp 960w, img/engagement-photos/web/ALI24073.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24073.jpg" alt="Miranda &amp; Eric engagement photo 9"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24123-640.webp 640w, img/engagement-photos/web/ALI24123-960.webp 960w, img/engagement-photos/web/ALI24123.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24123.jpg" alt="Miranda &amp; Eric engagement photo 10"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24231-640.webp 640w, img/engagement-photos/web/ALI24231-960.webp 960w, img/engagement-photos/web/ALI24231.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24231.jpg" alt="Miranda &amp; Eric engagement photo 11"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24325-640.webp 640w, img/engagement-photos/web/ALI24325-960.webp 960w, img/engagement-photos/web/ALI24325.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24325.jpg" alt="Miranda &amp; Eric engagement photo 12"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALI24344-640.webp 640w, img/engagement-photos/web/ALI24344-960.webp 960w, img/engagement-photos/web/ALI24344.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALI24344.jpg" alt="Miranda &amp; Eric engagement photo 13"></picture></div>
+              <div class="carousel-slide"><picture><source type="image/webp" data-srcset="img/engagement-photos/web/ALIN0483-640.webp 640w, img/engagement-photos/web/ALIN0483-960.webp 960w, img/engagement-photos/web/ALIN0483.webp 1200w" sizes="(max-width: 500px) 72vw, (max-width: 900px) 360px, 420px"><img data-src="img/engagement-photos/web/ALIN0483.jpg" alt="Miranda &amp; Eric engagement photo 14"></picture></div>
+            </div>
           </div>
         </div>
-        <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next photo">&#8250;</button>
+        <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
       </div>
       <div class="carousel-dots" id="carouselDots"></div>
     </div>
@@ -244,6 +285,10 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
+      <svg class="medallion" viewBox="0 0 100 132" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="50" cy="66" rx="49" ry="65"/><ellipse cx="50" cy="66" rx="42" ry="58"/><ellipse cx="50" cy="66" rx="35" ry="51"/></g>
+        <use href="img/sprig.svg#sprig" x="33" y="31" width="34" height="70"/>
+      </svg>
       <p class="footer-names">Miranda & Eric</p>
       <p class="footer-made">Made with love</p>
     </div>
