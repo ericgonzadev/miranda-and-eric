@@ -2,7 +2,7 @@
 (function () {
   if (!document.getElementById('countdown')) return;
 
-  const weddingDate = new Date('2027-04-02T16:00:00').getTime();
+  const weddingDate = new Date('2027-04-02T00:00:00-07:00').getTime();
 
   function setDigit(id, value) {
     const el = document.getElementById(id);
@@ -108,8 +108,15 @@
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
         const headerHeight = document.getElementById('header').offsetHeight;
-        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        const gap = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        // Add up offsetTop, which ignores the 30px slide-in shift on .reveal elements
+        let top = 0;
+        for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
+        // Smooth or instant comes from scroll-behavior in styles.css (instant for reduced motion)
+        window.scrollTo({ top: top - headerHeight - gap });
+        // Move keyboard and screen reader focus along with the page
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       }
     });
   });

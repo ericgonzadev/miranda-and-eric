@@ -47,6 +47,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h); /* direct links like /#faqs stop below the nav */
   font-size: 16px;
 }
 
@@ -67,6 +68,11 @@ body {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+/* sections focused by a nav link (script.js), not controls */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 .container {
@@ -400,30 +406,47 @@ body {
 }
 
 /* ===== FAQ ===== */
-.faq-list {
-  max-width: 700px;
-  margin: 0 auto;
+/* both are white, so the footer's own top padding is enough space between them */
+.faq:has(+ .site-footer) {
+  padding-bottom: 0;
 }
 
+.faq-list {
+  max-width: 940px;
+  margin: 44px auto 0;
+  border-top: 1px solid var(--burgundy);
+}
+
+/* question on the left, answer on the right; stacked at 900px and below */
 .faq-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 10px 48px;
+  padding: 30px 0;
   border-bottom: 1px solid var(--burgundy);
 }
 
 .faq-question {
-  padding: 28px 0 10px;
+  padding-top: 0.35em; /* lines its first line up with the answer's */
   font-family: var(--font-caps);
   font-style: normal;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  line-height: 1.7;
   color: var(--burgundy);
   text-align: left;
 }
 
+.faq-answer {
+  display: grid;
+  gap: 14px;
+  font-variant-numeric: lining-nums; /* the font's default 1 looks like a capital I */
+}
+
 .faq-answer p,
 .contact-list {
-  padding-bottom: 24px;
   font-size: 1.15rem;
   letter-spacing: 0.04em;
   line-height: 1.7;
@@ -549,6 +572,7 @@ body {
 
 .card {
   position: relative;
+  scroll-margin-top: 24px; /* space under the nav when reached from a nav link */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -913,6 +937,16 @@ body {
 
   .section {
     padding: 28px 0 80px;
+  }
+
+  .faq-list {
+    max-width: 640px;
+    margin-top: 28px;
+  }
+
+  .faq-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 0;
   }
 
   .rsvp-info {
