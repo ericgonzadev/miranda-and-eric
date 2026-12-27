@@ -405,6 +405,43 @@ body {
   margin-bottom: 24px;
 }
 
+/* ===== Registry ===== */
+.section.registry {
+  padding-top: 0;
+  text-align: center;
+}
+
+.registry-text {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+.registry-button {
+  display: inline-block;
+  padding: 16px 32px;
+  border: 1px solid var(--burgundy);
+  background: var(--burgundy);
+  color: var(--white);
+  font-family: var(--font-caps);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.registry-button:hover {
+  background: var(--burgundy-deep);
+}
+
+.registry-button:focus-visible {
+  outline-color: var(--burgundy);
+}
+
 /* ===== FAQ ===== */
 /* both are white, so the footer's own top padding is enough space between them */
 .faq:has(+ .site-footer) {
