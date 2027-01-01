@@ -35,8 +35,9 @@
   <meta name="twitter:image" content="https://www.mirandaanderic.com/img/meta-image-wedding.jpg?v=3">
   <meta name="twitter:image:alt" content="Miranda & Eric — Wedding Ceremony and Reception, Friday - April 2nd, 2027">
 
-  <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="preload" as="image" href="img/header.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="preload" as="image" href="img/curtain.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/curtain-phone.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" as="font" href="fonts/imperial-script-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/montserrat-latin.woff2" type="font/woff2" crossorigin>
 
@@ -64,7 +65,7 @@
         <a href="#ceremony">Ceremony</a>
         <a href="#reception">Reception</a>
         <a href="#rsvp">RSVP</a>
-        <a href="#registry">Registry</a>
+        <a href="#registry">Gift Registry</a>
         <a href="#faqs">FAQ</a>
         <!-- <a href="#gallery">Engagement Photos</a> -->
       </nav>
@@ -73,7 +74,6 @@
 
   <!-- Hero Section -->
   <section class="hero" id="hero">
-    <div class="hero-overlay"></div>
     <div class="frame" aria-hidden="true">
       <i class="frame-rules"></i>
       <svg class="sprig"><use href="img/sprig.svg#sprig"/></svg>
@@ -82,7 +82,22 @@
     <div class="hero-content">
       <p class="hero-subtitle fade-in">Wedding Ceremony and Reception</p>
       <h1 class="hero-title fade-in">Miranda <span class="ampersand">&</span> Eric</h1>
-      <div class="hero-divider fade-in"></div>
+      <div class="locket fade-in" id="locket">
+        <div class="locket-body">
+          <div class="locket-window"><img src="img/locket/photo-right.webp" width="560" height="532" alt=""></div>
+          <img class="locket-right" src="img/locket/right.webp" width="718" height="853" alt="">
+          <div class="locket-leaf">
+            <div class="locket-face">
+              <div class="locket-window"><img src="img/locket/photo-left.webp" width="560" height="532" alt=""></div>
+              <img src="img/locket/left.webp" width="662" height="651" alt="">
+            </div>
+            <div class="locket-face locket-cover"><img src="img/locket/cover.webp" width="662" height="651" alt=""></div>
+          </div>
+          <img class="locket-bow" src="img/locket/bow.webp" width="482" height="376" alt="">
+        </div>
+        <i class="sparkle"></i><i class="sparkle"></i><i class="sparkle"></i><i class="sparkle"></i><i class="sparkle"></i>
+        <button class="locket-button" id="locketButton" type="button" aria-expanded="false" aria-label="Silver heart locket engraved M &amp; E, with two photos of Miranda and Eric inside"></button>
+      </div>
       <p class="hero-tagline fade-in">Join Us for Our Big Day</p>
       <p class="hero-date fade-in">Friday - April 2nd, 2027</p>
       <div class="countdown fade-in" id="countdown">
@@ -118,18 +133,63 @@
       </div>
       -->
 
+      <h2 class="section-title reveal">Date &amp; Location</h2>
       <div class="cards">
         <article class="card reveal" id="ceremony">
-          <h2 class="visually-hidden">Ceremony</h2>
+          <h3 class="visually-hidden">Ceremony</h3>
           <img src="img/card-ceremony.webp" width="1500" height="2100" loading="lazy" decoding="async" alt="With great joy, Mr. Robert C. Ramos requests the pleasure of your company at the wedding of his daughter, Miranda Rose Ramos, to Eric Alejandro Gonzalez. Friday, the second of April, two thousand twenty-seven, two-thirty in the afternoon. The Chapel of Orange, 215 North Grand Street, Orange, California 92866. Dinner and dancing to follow.">
           <a class="card-map" href="https://www.google.com/maps/search/?api=1&query=The+Chapel+of+Orange+215+N+Grand+St+Orange+CA+92866" target="_blank" rel="noopener" aria-label="Map to The Chapel of Orange"></a>
         </article>
 
         <article class="card card-burgundy reveal" id="reception">
-          <h2 class="visually-hidden">Reception</h2>
+          <h3 class="visually-hidden">Reception</h3>
           <img src="img/card-reception.webp" width="1275" height="1650" loading="lazy" decoding="async" alt="Drinks and hors d&rsquo;oeuvres will be served in the Vintage Cocktail Room during cocktail hour at five-thirty in the evening. Dinner and dancing begins immediately following cocktail hour in the Reception Ballroom. The Vintage Rose, 1160 North Tustin Street, Orange, California 92867.">
           <a class="card-map" href="https://www.google.com/maps/search/?api=1&query=The+Vintage+Rose+1160+N+Tustin+St+Orange+CA+92867" target="_blank" rel="noopener" aria-label="Map to The Vintage Rose"></a>
         </article>
+      </div>
+
+      <h2 class="section-title timeline-title reveal">Ceremony Timeline</h2>
+      <ol class="timeline">
+        <li class="reveal">
+          <img src="img/icons/chapel.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">2:00 pm</span>
+          <span class="timeline-label">Chapel is open</span>
+        </li>
+        <li class="reveal">
+          <img src="img/icons/ring.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">2:30 pm</span>
+          <span class="timeline-label">Ceremony</span>
+        </li>
+        <li class="reveal">
+          <img src="img/icons/camera.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">3:30 pm</span>
+          <span class="timeline-label">Photos</span>
+        </li>
+        <li class="reveal">
+          <img src="img/icons/coupes.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">5:30 pm</span>
+          <span class="timeline-label">Cocktail hour</span>
+        </li>
+        <li class="reveal">
+          <img src="img/icons/dinner.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">6:30 pm</span>
+          <span class="timeline-label">Dinner</span>
+        </li>
+        <li class="reveal">
+          <img src="img/icons/dance.svg" width="120" height="120" loading="lazy" alt="">
+          <span class="timeline-time">Rest of day</span>
+          <span class="timeline-label">Dance party</span>
+        </li>
+      </ol>
+
+      <div class="dress-code" id="dress-code">
+        <img class="section-icon section-icon-wide reveal" src="img/icons/heels.svg" width="120" height="104" loading="lazy" alt="">
+        <h2 class="section-title reveal">Dress Code</h2>
+        <ul class="swatches reveal">
+          <li style="background: var(--burgundy)"><span class="visually-hidden">Burgundy</span></li>
+          <li style="background: var(--pink)"><span class="visually-hidden">Pink</span></li>
+        </ul>
+        <p class="dress-code-text reveal">Black Tie</p>
       </div>
     </div>
   </section>
@@ -152,10 +212,11 @@
     </div>
   </section>
 
-  <!-- Registry Section -->
+  <!-- Gift Registry Section -->
   <section class="section registry" id="registry">
     <div class="container">
-      <h2 class="section-title reveal">Registry</h2>
+      <img class="section-icon reveal" src="img/icons/gift.svg" width="120" height="120" loading="lazy" alt="">
+      <h2 class="section-title reveal">Gift Registry</h2>
       <p class="registry-text reveal">We are registered at Crate &amp; Barrel.</p>
       <p class="reveal"><a class="registry-button" href="https://www.crateandbarrel.com/gift-registry/miranda-ramos-and-eric-gonzalez/r7634450" target="_blank" rel="noopener">View our registry</a></p>
     </div>
@@ -164,6 +225,7 @@
   <!-- FAQ Section -->
   <section class="section faq" id="faqs">
     <div class="container">
+      <img class="section-icon section-icon-wide reveal" src="img/icons/swans.svg" width="120" height="82" loading="lazy" alt="">
       <h2 class="section-title reveal">Frequently Asked Questions</h2>
       <div class="faq-list">
         <div class="faq-item reveal">
@@ -247,7 +309,7 @@
             <div class="contact-list">
               <div class="contact-row"><span class="contact-name">Eric</span><span class="contact-sep">&mdash;</span><a class="contact-value" href="tel:+14154906568">(415) 490-6568</a></div>
               <div class="contact-row"><span class="contact-name">Miranda</span><span class="contact-sep">&mdash;</span><a class="contact-value" href="tel:+15626406552">(562) 640-6552</a></div>
-              <div class="contact-row"><span class="contact-name">Email</span><span class="contact-sep">&mdash;</span><a class="contact-value" href="mailto:MirandaAndEricCeremony@gmail.com">MirandaAndEricCeremony@gmail.com</a></div>
+              <div class="contact-row"><span class="contact-name">Email</span><span class="contact-sep">&mdash;</span><a class="contact-value" href="mailto:MirandaAndEricCeremony@gmail.com">MirandaAnd<wbr>Eric<wbr>Ceremony<wbr>@gmail.com</a></div>
             </div>
           </div>
         </div>
@@ -318,6 +380,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

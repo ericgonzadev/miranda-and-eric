@@ -33,10 +33,13 @@
   box-sizing: border-box;
 }
 
-/* Matched to the printed invitation suite: ink on white, white on burgundy. */
+/* Matched to the printed invitation suite: white on burgundy, over a deep wine page. */
 :root {
   --burgundy: #7a112b;
   --burgundy-deep: #5f0d21;
+  --wine: #3d040e; /* page background */
+  --pink: #e6b3bd;
+  --rule: rgba(255, 255, 255, 0.4); /* thin lines on the page background */
   --ink: #1d1819;
   --white: #ffffff;
   --font-script: 'Imperial Script', 'Snell Roundhand', cursive;
@@ -54,15 +57,15 @@ html {
 body {
   font-family: var(--font-italic);
   font-style: italic;
-  color: var(--ink);
-  background: var(--white);
+  color: var(--white);
+  background: var(--wine);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
 ::selection {
-  color: var(--white);
-  background: var(--burgundy);
+  color: var(--burgundy);
+  background: var(--white);
 }
 
 :focus-visible {
@@ -255,24 +258,28 @@ body {
   justify-content: center;
   text-align: center;
   color: var(--white);
-  /* Plain WebP (preloaded in index.html) so every browser fetches the same single file;
-     the burgundy keeps the white text readable while it loads, or if it can't. */
-  background: var(--burgundy) url('img/header.webp') center bottom / cover no-repeat;
-  /* Desktop framing for this photo: couple centered, tops of heads ~75px below the 73px nav
-     on a 900px-tall screen. The zoom (2.414 = photo width/height ÷ share of the photo below
-     their heads) puts heads 20px under the nav, then the 0.068 term pans down from there.
-     0.0165 shifts them from 49.3% across to dead center. Mobile resets to cover.
-     Retune if the photo changes. */
-  background-size: max(100%, (100vh - 93px) * 2.414) auto;
-  background-position: calc(50% + (100vh - 93px) * 0.0165) calc(100% + (100vh - 93px) * 0.068);
+  /* velvet curtain, preloaded in index.html; a narrower one is used on phones */
+  background: #33060f url('img/curtain.webp') center top / cover no-repeat;
   overflow: hidden;
 }
 
-/* Burgundy wash over the photo, deepest behind the lettering */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 62% 48% at 50% 52%, rgba(46, 18, 24, 0.52) 35%, rgba(46, 18, 24, 0.28) 100%);
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    background-image: url('img/curtain-phone.webp');
+  }
+}
+
+/* phones and tablets: lower the curtain so its swags show under the menu bar */
+@media (max-aspect-ratio: 1/1) and (min-height: 640px) {
+  .hero {
+    background-position: center calc(var(--nav-h) * 0.5);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-height: 760px) {
+  .hero {
+    background-position: center var(--nav-h);
+  }
 }
 
 .hero .frame {
@@ -282,7 +289,7 @@ body {
 
 .hero-content {
   position: relative;
-  padding: 120px 24px 80px;
+  padding: calc(var(--nav-h) + 52px) 24px 48px;
 }
 
 .hero-subtitle {
@@ -293,31 +300,179 @@ body {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   text-wrap: balance;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .hero-title {
   font-family: var(--font-script);
   font-style: normal;
-  font-size: clamp(3.2rem, 11vw, 8.75rem);
+  font-size: clamp(3.2rem, 11vw, 6.75rem);
   font-weight: 400;
   line-height: 1.05;
   white-space: nowrap;
   word-spacing: 0.12em;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
 }
 
-.hero-divider {
-  width: 72px;
-  height: 1.5px;
-  background: currentColor;
-  margin: 0 auto 24px;
+/* ===== Locket =====
+   --u is the width of one heart; every piece is placed from the hinge, which sits at
+   the center. It starts closed (left half folded over the right) and script.js opens it. */
+.locket {
+  --screen: 100vh;
+  --text: 520px; /* height everything else in the header needs */
+  --u: min((100vw - 76px) / 2.05, max(112px, min((var(--screen) - var(--text)) * 0.64, 290px)));
+  position: relative;
+  width: calc(var(--u) * 2.05);
+  height: calc(var(--u) * 1.37);
+  margin: 0 auto 22px;
+}
+
+/* svh (the height with the phone's address bar showing) only where it's understood */
+@supports (height: 100svh) {
+  .locket {
+    --screen: 100svh;
+  }
+}
+
+.locket-body {
+  position: absolute;
+  top: calc(var(--u) * 0.42);
+  left: 50%;
+  height: calc(var(--u) * 0.524); /* puts the eye level of the 3D swing at the hinge */
+  perspective: calc(var(--u) * 5);
+  transform: translateX(calc(var(--u) * -0.523));
+  transition: opacity 0.5s ease;
+}
+
+.locket.is-loading .locket-body {
+  opacity: 0;
+  transition: none;
+}
+
+.locket.is-open .locket-body {
+  transform: none;
+}
+
+/* added by script.js on the first open, so the locket can't swing while the page loads */
+.locket.is-ready .locket-body,
+.locket.is-ready .locket-leaf {
+  transition: transform 1.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.locket-body img {
+  display: block;
+  position: absolute;
+  max-width: none;
+}
+
+.locket-right {
+  left: calc(var(--u) * -0.1);
+  top: calc(var(--u) * -0.46);
+  width: calc(var(--u) * 1.28);
+  height: auto;
+}
+
+.locket-bow {
+  left: calc(var(--u) * 0.093);
+  top: calc(var(--u) * -0.47);
+  width: calc(var(--u) * 0.86);
+  height: auto;
+}
+
+.locket-leaf {
+  position: absolute;
+  top: calc(var(--u) * -0.1);
+  left: calc(var(--u) * -1.14);
+  width: calc(var(--u) * 1.18);
+  height: calc(var(--u) * 1.16);
+  transform: rotateY(180deg);
+  transform-origin: calc(var(--u) * 1.14) 50%;
+  transform-style: preserve-3d;
+}
+
+.locket.is-open .locket-leaf {
+  transform: none;
+}
+
+.locket-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; /* keeps the edges smooth while it swings */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.locket-cover {
+  transform: rotateY(180deg);
+  transform-origin: calc(var(--u) * 0.617) 50%;
+}
+
+.locket-face > img {
+  width: 100%;
+  height: 100%;
+}
+
+/* heart-shaped photo opening, hidden just under the silver band */
+.locket-window {
+  position: absolute;
+  top: 0;
+  left: calc(var(--u) * 0.023);
+  width: var(--u);
+  height: calc(var(--u) * 0.95);
+  background: var(--burgundy-deep);
+  -webkit-clip-path: polygon(50.0% 24.1%, 57.0% 17.5%, 58.8% 14.7%, 61.0% 12.2%, 63.4% 10.2%, 66.1% 8.6%, 69.0% 7.4%, 72.1% 6.6%, 75.3% 6.3%, 78.4% 6.4%, 81.4% 7.0%, 84.1% 8.1%, 86.6% 9.7%, 88.8% 11.7%, 90.6% 14.2%, 92.1% 17.0%, 93.1% 20.1%, 93.8% 23.4%, 94.1% 26.9%, 93.9% 30.3%, 93.4% 33.8%, 92.6% 37.2%, 91.4% 40.6%, 89.9% 44.0%, 88.1% 47.3%, 86.1% 50.6%, 83.9% 53.8%, 81.6% 57.0%, 79.2% 60.1%, 76.6% 63.1%, 74.0% 66.2%, 71.4% 69.2%, 68.6% 72.1%, 65.9% 75.1%, 63.1% 78.0%, 60.3% 81.0%, 57.4% 83.9%, 54.6% 86.8%, 51.7% 89.7%, 48.3% 89.7%, 45.4% 86.8%, 42.6% 83.9%, 39.7% 81.0%, 36.9% 78.0%, 34.1% 75.1%, 31.4% 72.1%, 28.6% 69.2%, 26.0% 66.2%, 23.4% 63.1%, 20.8% 60.1%, 18.4% 57.0%, 16.1% 53.8%, 13.9% 50.6%, 11.9% 47.3%, 10.1% 44.0%, 8.6% 40.6%, 7.4% 37.2%, 6.6% 33.8%, 6.1% 30.3%, 5.9% 26.9%, 6.2% 23.4%, 6.9% 20.1%, 7.9% 17.0%, 9.4% 14.2%, 11.2% 11.7%, 13.4% 9.7%, 15.9% 8.1%, 18.6% 7.0%, 21.6% 6.4%, 24.7% 6.3%, 27.9% 6.6%, 31.0% 7.4%, 33.9% 8.6%, 36.6% 10.2%, 39.0% 12.2%, 41.2% 14.7%, 43.0% 17.5%);
+  clip-path: polygon(50.0% 24.1%, 57.0% 17.5%, 58.8% 14.7%, 61.0% 12.2%, 63.4% 10.2%, 66.1% 8.6%, 69.0% 7.4%, 72.1% 6.6%, 75.3% 6.3%, 78.4% 6.4%, 81.4% 7.0%, 84.1% 8.1%, 86.6% 9.7%, 88.8% 11.7%, 90.6% 14.2%, 92.1% 17.0%, 93.1% 20.1%, 93.8% 23.4%, 94.1% 26.9%, 93.9% 30.3%, 93.4% 33.8%, 92.6% 37.2%, 91.4% 40.6%, 89.9% 44.0%, 88.1% 47.3%, 86.1% 50.6%, 83.9% 53.8%, 81.6% 57.0%, 79.2% 60.1%, 76.6% 63.1%, 74.0% 66.2%, 71.4% 69.2%, 68.6% 72.1%, 65.9% 75.1%, 63.1% 78.0%, 60.3% 81.0%, 57.4% 83.9%, 54.6% 86.8%, 51.7% 89.7%, 48.3% 89.7%, 45.4% 86.8%, 42.6% 83.9%, 39.7% 81.0%, 36.9% 78.0%, 34.1% 75.1%, 31.4% 72.1%, 28.6% 69.2%, 26.0% 66.2%, 23.4% 63.1%, 20.8% 60.1%, 18.4% 57.0%, 16.1% 53.8%, 13.9% 50.6%, 11.9% 47.3%, 10.1% 44.0%, 8.6% 40.6%, 7.4% 37.2%, 6.6% 33.8%, 6.1% 30.3%, 5.9% 26.9%, 6.2% 23.4%, 6.9% 20.1%, 7.9% 17.0%, 9.4% 14.2%, 11.2% 11.7%, 13.4% 9.7%, 15.9% 8.1%, 18.6% 7.0%, 21.6% 6.4%, 24.7% 6.3%, 27.9% 6.6%, 31.0% 7.4%, 33.9% 8.6%, 36.6% 10.2%, 39.0% 12.2%, 41.2% 14.7%, 43.0% 17.5%);
+}
+
+.locket-face .locket-window {
+  top: calc(var(--u) * 0.1);
+  left: calc(var(--u) * 0.117);
+}
+
+.locket-window img {
+  width: 100%;
+  height: 100%;
+}
+
+.locket-button {
+  position: absolute;
+  inset: 0 24%;
+  background: none;
+  border: 0;
+  border-radius: 24px;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.locket.is-open .locket-button {
+  inset: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+  animation: sparkle 4.5s ease-in-out infinite both;
+}
+
+.sparkle:nth-of-type(1) { top: 4%; left: 14%; }
+.sparkle:nth-of-type(2) { top: 30%; left: -3%; width: 9px; height: 9px; animation-delay: 1.3s; }
+.sparkle:nth-of-type(3) { top: 96%; left: 40%; animation-delay: 2.1s; }
+.sparkle:nth-of-type(4) { top: 78%; left: 99%; width: 10px; height: 10px; animation-delay: 0.7s; }
+.sparkle:nth-of-type(5) { top: 12%; left: 101%; width: 8px; height: 8px; animation-delay: 2.9s; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
 }
 
 .hero-tagline {
   font-size: clamp(1.2rem, 2.5vw, 1.55rem);
   letter-spacing: 0.12em;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .hero-date {
@@ -327,7 +482,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
 }
 
 /* Countdown */
@@ -381,19 +536,26 @@ body {
   font-size: clamp(3rem, 7vw, 4.75rem);
   font-weight: 400;
   line-height: 1.15;
+  word-spacing: 0.22em; /* the script's capitals swing left into the word before */
   text-align: center;
   margin-bottom: 20px;
-  color: var(--burgundy);
 }
 
-.section-title.light {
-  color: var(--white);
-}
-
-/* ===== Registry ===== */
+/* ===== Gift Registry ===== */
 .section.registry {
   padding-top: 0;
   text-align: center;
+}
+
+.section-icon {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin: 0 auto 22px;
+}
+
+.section-icon-wide {
+  width: 132px;
 }
 
 .registry-text {
@@ -407,9 +569,8 @@ body {
 .registry-button {
   display: inline-block;
   padding: 16px 32px;
-  border: 1px solid var(--burgundy);
-  background: var(--burgundy);
-  color: var(--white);
+  border: 1px solid;
+  color: inherit;
   font-family: var(--font-caps);
   font-style: normal;
   font-size: 0.85rem;
@@ -417,18 +578,21 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .registry-button:hover {
-  background: var(--burgundy-deep);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--burgundy);
 }
 
 .registry-button:focus-visible {
-  outline-color: var(--burgundy);
+  outline-color: var(--white);
 }
 
 /* ===== FAQ ===== */
-/* both are white, so the footer's own top padding is enough space between them */
+/* both are the page color, so the footer's own top padding is enough space between them */
 .faq:has(+ .site-footer) {
   padding-bottom: 0;
 }
@@ -436,29 +600,29 @@ body {
 .faq-list {
   max-width: 940px;
   margin: 44px auto 0;
-  border-top: 1px solid var(--burgundy);
+  border-top: 1px solid var(--rule);
 }
 
 /* question on the left, answer on the right; stacked at 900px and below */
 .faq-item {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: baseline; /* lines up the first line of each */
   gap: 10px 48px;
-  padding: 30px 0;
-  border-bottom: 1px solid var(--burgundy);
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .faq-question {
-  padding-top: 0.35em; /* lines its first line up with the answer's */
   font-family: var(--font-caps);
   font-style: normal;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.7;
-  color: var(--burgundy);
   text-align: left;
+  text-wrap: balance;
 }
 
 .faq-answer {
@@ -469,13 +633,14 @@ body {
 
 .faq-answer p,
 .contact-list {
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  line-height: 1.7;
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+  line-height: 1.55;
+  text-wrap: pretty; /* avoids a last line with a single word */
 }
 
 .faq-answer a {
-  color: var(--burgundy);
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -492,7 +657,7 @@ body {
 
 .contact-row {
   display: grid;
-  grid-template-columns: 80px 20px 1fr;
+  grid-template-columns: 4.2em 1em 1fr;
   align-items: baseline;
   gap: 8px;
 }
@@ -538,7 +703,7 @@ body {
 
 /* ===== Details: poster + the official invitation cards ===== */
 .section.details {
-  background: var(--white);
+  padding-top: 100px;
   text-align: center;
 }
 
@@ -559,7 +724,7 @@ body {
   grid-template-columns: minmax(0, 714fr) minmax(0, 773fr);
   gap: 40px;
   max-width: 1000px;
-  margin: 56px auto 0;
+  margin: 36px auto 0;
 }
 
 /* the printed cards themselves, as pictures */
@@ -568,7 +733,7 @@ body {
   scroll-margin-top: 24px; /* space under the nav when reached from a nav link */
   color: var(--burgundy);
   background: var(--white);
-  box-shadow: 0 14px 36px rgba(76, 39, 45, 0.16);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
 }
 
 .card-burgundy {
@@ -600,6 +765,100 @@ body {
 
 .card-map:hover {
   border-color: currentColor;
+}
+
+/* ===== Timeline: steps alternate down both sides of a winding line ===== */
+.timeline-title {
+  margin-top: 104px;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(6, 106px) auto;
+  column-gap: 84px;
+  max-width: 480px;
+  margin: 44px auto 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  bottom: 20px;
+  left: calc(50% - 16px);
+  width: 32px;
+  background: url('img/icons/line.svg') center top / 32px 124px repeat-y;
+  opacity: 0.75;
+}
+
+.timeline li {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.timeline li:nth-child(even) { grid-column: 2; }
+.timeline li:nth-child(2) { grid-row-start: 2; }
+.timeline li:nth-child(3) { grid-row-start: 3; }
+.timeline li:nth-child(4) { grid-row-start: 4; }
+.timeline li:nth-child(5) { grid-row-start: 5; }
+.timeline li:nth-child(6) { grid-row-start: 6; }
+
+.timeline img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 10px;
+}
+
+.timeline span {
+  display: block;
+}
+
+.timeline-time {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.timeline-label {
+  margin-top: 4px;
+  font-family: var(--font-caps);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ===== Dress Code ===== */
+.dress-code {
+  margin-top: 112px;
+}
+
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.swatches li {
+  position: relative;
+  width: 72px;
+  height: 90px;
+  border: 1px solid var(--rule); /* keeps the burgundy one visible on the page color */
+  border-radius: 36px 36px 0 0;
+}
+
+.dress-code-text {
+  margin-top: 24px;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
 }
 
 .visually-hidden {
@@ -749,8 +1008,6 @@ body {
 .site-footer {
   padding: 72px 0 80px;
   text-align: center;
-  color: var(--ink);
-  background: var(--white);
 }
 
 .medallion {
@@ -819,8 +1076,14 @@ body {
     transition: none;
   }
 
-  .carousel-track {
+  .carousel-track,
+  .locket.is-ready .locket-body,
+  .locket.is-ready .locket-leaf {
     transition: none;
+  }
+
+  .sparkle {
+    animation: none;
   }
 }
 
@@ -830,7 +1093,7 @@ body {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     max-width: 480px;
-    margin-top: 40px;
+    margin-top: 28px;
   }
 }
 
@@ -873,13 +1136,12 @@ body {
     font-size: 2rem;
   }
 
-  .hero {
-    background-size: cover;
-    background-position: center bottom;
-  }
-
   .section {
     padding: 28px 0 80px;
+  }
+
+  .section.details {
+    padding-top: 64px;
   }
 
   .faq-list {
@@ -903,6 +1165,11 @@ body {
     --nav-h: 61px;
   }
 
+  .contact-row {
+    grid-template-columns: 3.75em 0.9em 1fr; /* leaves room for the email on two lines */
+    gap: 5px;
+  }
+
   .header-names {
     font-size: 1.9rem;
   }
@@ -920,7 +1187,14 @@ body {
     font-size: 13.2vw;
   }
 
+  .locket {
+    --text: 440px;
+  }
+
   .hero-subtitle {
+    max-width: 19em; /* two lines on every phone, clear of the frame */
+    margin-left: auto;
+    margin-right: auto;
     letter-spacing: 0.2em;
   }
 

@@ -41,6 +41,51 @@
   setInterval(updateCountdown, 1000);
 })();
 
+// ===== Locket: opens by itself once its pictures are ready; tap to close or open it =====
+(function () {
+  const locket = document.getElementById('locket');
+  if (!locket) return;
+
+  const button = document.getElementById('locketButton');
+  const images = Array.from(locket.querySelectorAll('img'));
+  let touched = false;
+  let openedAt = -Infinity;
+
+  function setOpen(open) {
+    locket.classList.add('is-ready');
+    locket.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+
+  button.addEventListener('click', function () {
+    // a tap just as it starts to open by itself means "open", so don't close it again
+    if (performance.now() - openedAt < 500) return;
+    touched = true;
+    setOpen(!locket.classList.contains('is-open'));
+  });
+
+  // Keep the pieces hidden until they can all appear together (or 6 seconds at most)
+  function show() {
+    locket.classList.remove('is-loading');
+  }
+  locket.classList.add('is-loading');
+  setTimeout(show, 6000);
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Promise.all(images.map(function (img) {
+    return img.decode().catch(function () {
+      if (!img.naturalWidth) img.style.visibility = 'hidden'; // no broken-image icon
+    });
+  })).then(function () {
+    show();
+    setTimeout(function () {
+      if (touched) return;
+      openedAt = performance.now();
+      setOpen(true);
+    }, still ? 0 : 1600);
+  });
+})();
+
 // ===== Header Scroll Effect =====
 (function () {
   const header = document.getElementById('header');
