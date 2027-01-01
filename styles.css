@@ -35,8 +35,8 @@
 
 /* Matched to the printed invitation suite: ink on white, white on burgundy. */
 :root {
-  --burgundy: #62353c;
-  --burgundy-deep: #4c272d;
+  --burgundy: #7a112b;
+  --burgundy-deep: #5f0d21;
   --ink: #1d1819;
   --white: #ffffff;
   --font-script: 'Imperial Script', 'Snell Roundhand', cursive;
@@ -390,21 +390,6 @@ body {
   color: var(--white);
 }
 
-.section-subtitle {
-  font-size: 1.2rem;
-  letter-spacing: 0.1em;
-  text-align: center;
-  margin-bottom: 64px;
-}
-
-.section-subtitle.light {
-  color: var(--white);
-}
-
-.rsvp .section-subtitle {
-  margin-bottom: 24px;
-}
-
 /* ===== Registry ===== */
 .section.registry {
   padding-top: 0;
@@ -521,56 +506,25 @@ body {
 }
 
 /* ===== RSVP ===== */
-.rsvp {
-  color: var(--white);
-  background: var(--burgundy);
-  text-align: center;
+.section.rsvp {
+  padding-top: 0;
 }
 
-.rsvp-info {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  max-width: 820px;
-  margin: 32px auto 48px;
-  text-align: center;
+/* script capitals run into each other without a little space; the padding offsets
+   the P's flourish so the word looks centered */
+.rsvp .section-title {
+  letter-spacing: 0.1em;
+  padding-right: 0.12em;
 }
 
-.rsvp-info-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.rsvp-info-label {
-  font-family: var(--font-caps);
-  font-style: normal;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.rsvp-info-value {
-  font-size: 1.15rem;
-  letter-spacing: 0.06em;
-  line-height: 1.6;
-}
-
-.rsvp-info-value a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-.rsvp-info-value a:hover {
-  text-decoration-thickness: 2px;
+.rsvp .card {
+  max-width: 480px;
+  margin: 28px auto 0;
 }
 
 .google-form-wrapper {
   max-width: 640px;
-  margin: 0 auto;
+  margin: 48px auto 0;
   overflow: hidden;
   background: var(--white);
 }
@@ -582,7 +536,7 @@ body {
   min-width: 100%;
 }
 
-/* ===== Details: poster + the two invitation cards ===== */
+/* ===== Details: poster + the official invitation cards ===== */
 .section.details {
   background: var(--white);
   text-align: center;
@@ -599,110 +553,62 @@ body {
   height: auto;
 }
 
+/* column widths follow the two cards' proportions, so they come out the same height */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 714fr) minmax(0, 773fr);
   gap: 40px;
   max-width: 1000px;
   margin: 56px auto 0;
 }
 
+/* the printed cards themselves, as pictures */
 .card {
   position: relative;
   scroll-margin-top: 24px; /* space under the nav when reached from a nav link */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 88px 56px;
-  color: var(--ink);
+  color: var(--burgundy);
   background: var(--white);
   box-shadow: 0 14px 36px rgba(76, 39, 45, 0.16);
 }
 
-.card .frame {
-  inset: 26px;
-}
-
 .card-burgundy {
   color: var(--white);
-  background: var(--burgundy);
+  background: var(--burgundy); /* shown while the card loads */
 }
 
-.card-title,
-.card-venue {
-  font-family: var(--font-script);
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.15;
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.card-title {
-  font-size: clamp(3.4rem, 6vw, 4.4rem);
-  margin-bottom: 24px;
-}
-
-.card-venue {
-  font-size: clamp(2.3rem, 4vw, 2.75rem);
-  margin-top: 40px;
-}
-
-.card-date {
-  font-size: 1.02rem;
-  letter-spacing: 0.12em;
-  line-height: 2;
-  text-transform: uppercase;
-}
-
-.card-label {
-  font-family: var(--font-caps);
-  font-style: normal;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.card-text {
-  max-width: 21em;
-  font-size: 1.15rem;
-  letter-spacing: 0.1em;
-  line-height: 1.75;
-  text-wrap: balance;
-}
-
-.card-label + .card-text {
-  margin-top: 8px;
-}
-
-.card-text + .card-label {
-  margin-top: 32px;
-}
-
-.card-address {
-  margin-top: 10px;
-  font-family: var(--font-caps);
-  font-style: normal;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 2.2;
-  text-transform: uppercase;
-}
-
-.card-address + .card-text {
-  margin-top: 28px;
-}
-
-.card-address a {
+/* link laid over the venue name and address printed on the card */
+.card-map {
+  position: absolute;
+  top: 68%;
+  left: 25%;
+  width: 50%;
+  height: 13.5%;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  border-bottom: 1px solid transparent;
 }
 
-.card-address a:hover {
-  text-decoration-thickness: 2px;
+.card-burgundy .card-map {
+  top: 65.5%;
+  height: 15%;
+}
+
+.card-map:hover {
+  border-color: currentColor;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ===== Engagement Photos Carousel ===== */
@@ -986,12 +892,6 @@ body {
     padding: 24px 0;
   }
 
-  .rsvp-info {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    max-width: 380px;
-  }
-
   .carousel-viewport {
     width: min(360px, 72vw);
   }
@@ -1037,32 +937,9 @@ body {
     font-size: 1.6rem;
   }
 
-  .details .container {
+  .details .container,
+  .rsvp .container {
     padding: 0 16px;
-  }
-
-  .card {
-    padding: 64px 34px;
-  }
-
-  .card .frame {
-    inset: 14px;
-  }
-
-  .card-date {
-    font-size: min(0.92rem, 3.6vw);
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-  }
-
-  .card-text {
-    font-size: 1.08rem;
-    letter-spacing: 0.06em;
-  }
-
-  .card-address {
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
   }
 
   .carousel {
